@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #090909;
+    --bg-deep: #050505;
+    --cobalt: #1E78FF;
+    --cobalt-deep: #0B3FA8;
+    --ivory: #f4f1ed;
+    --muted: #999999;
+    --border: rgba(244, 241, 237, 0.12);
+    --border-blue: rgba(30, 120, 255, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #090909;
+    color: #f4f1ed;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #090909;
+    color: #f4f1ed;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 120, 255, 0.45);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1E78FF;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+
+  .holo-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(17, 17, 17, 0.78) 0%,
+      rgba(9, 9, 9, 0.88) 100%
+    );
+    border: 1px solid rgba(30, 120, 255, 0.24);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(244, 241, 237, 0.08),
+      0 0 30px rgba(30, 120, 255, 0.08);
+  }
+
+  .holo-border {
+    position: relative;
+  }
+
+  .holo-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(30, 120, 255, 0.6),
+      rgba(244, 241, 237, 0.12) 45%,
+      rgba(11, 63, 168, 0.45) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 28px rgba(30, 120, 255, 0.35);
+  }
+
+  .vignette-radial {
+    background: radial-gradient(
+      circle at 50% 45%,
+      rgba(30, 120, 255, 0.13) 0%,
+      rgba(11, 63, 168, 0.05) 32%,
+      rgba(9, 9, 9, 0) 68%
+    );
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Subtle scanline sweep for holographic chambers */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.03);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+/* Architectural grain texture */
+.noise-overlay {
+  background-image: radial-gradient(rgba(244, 241, 237, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}
